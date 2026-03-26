@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Requelme</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f3f0f7;
+}
+
+header {
+    background: #6a0dad;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 45px;
+}
+
+section {
+    text-align: center;
+    padding: 40px;
+}
+
+.servicios {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button {
+    background: #6a0dad;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4b0082;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Requelme</h1>
+<p>Clases de programación | HTML y Python</p>
+</header>
+
+<section>
+<h2>¿Qué ofrezco?</h2>
+<p>Aprende programación de forma fácil, práctica y profesional.</p>
+</section>
+
+<section>
+<h2>Servicios</h2>
+
+<div class="servicios">
+
+<div class="card">
+<h3>HTML</h3>
+<p>Aprende a crear páginas web.</p>
+<button onclick="mostrarInfo('html')">Ver más</button>
+</div>
+
+<div class="card">
+<h3>Python</h3>
+<p>Domina la programación paso a paso.</p>
+<button onclick="mostrarInfo('python')">Ver más</button>
+</div>
+
+<div class="card">
+<h3>Clases Personalizadas</h3>
+<p>Clases adaptadas a tu nivel.</p>
+<button onclick="mostrarInfo('personal')">Ver más</button>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="cerrarModal()">✖</span>
+<h2 id="titulo"></h2>
+<p id="descripcion"></p>
+<p><strong>Inscripción: 20 soles</strong></p>
+<button onclick="whatsapp()">Consultar por WhatsApp</button>
+</div>
+</div>
+
+<script>
+function mostrarInfo(tipo) {
+    let titulo = "";
+    let descripcion = "";
+
+    if(tipo === "html"){
+        titulo = "Curso de HTML";
+        descripcion = "Aprenderás a crear páginas web desde cero hasta nivel avanzado.";
+    }
+
+    if(tipo === "python"){
+        titulo = "Curso de Python";
+        descripcion = "Domina Python con ejercicios prácticos paso a paso.";
+    }
+
+    if(tipo === "personal"){
+        titulo = "Clases Personalizadas";
+        descripcion = "Clases 1 a 1 adaptadas a tu nivel y ritmo.";
+    }
+
+    document.getElementById("titulo").innerText = titulo;
+    document.getElementById("descripcion").innerText = descripcion;
+    document.getElementById("modal").style.display = "block";
+}
+
+function cerrarModal(){
+    document.getElementById("modal").style.display = "none";
+}
+
+function whatsapp(){
+    window.open("https://wa.me/51999999999", "_blank");
+}
+</script>
+
+</body>
+</html>
